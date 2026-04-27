@@ -1,0 +1,5 @@
+AWS_REGION = "ap-south-1"
+
+DYNAMODB_TABLE = "user"
+
+SNS_TOPIC_ARN = "YOUR_SNS_TOPIC_ARN"

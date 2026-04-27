@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='user.css') }}">
+</head>
+
+<body class="user-bg">
+
+<div class="user-container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- LOCATION CARD -->
+    <div class="glass-card location-card">
+        <h2>📍 Your Location</h2>
+        <p>{{ location if location else "Not Set" }}</p>
+    </div>
+
+    <!-- ALERTS IN AREA -->
+    <div class="glass-card">
+        <h2>🚨 Alerts in Your Area</h2>
+
+        {% if local_alerts %}
+            <div class="alert-grid">
+                {% for alert in local_alerts %}
+                <div class="alert-card high">
+                    <h3>{{ alert.type }}</h3>
+                    <p>{{ alert.location }}</p>
+                    <span>{{ alert.date }} | {{ alert.time }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No alerts in your area</p>
+        {% endif %}
+    </div>
+
+    <!-- ALL DISASTERS -->
+    <div class="glass-card">
+        <h2>📜 All Disasters</h2>
+
+        {% if alerts %}
+            <div class="alert-grid">
+                {% for alert in alerts %}
+                <div class="alert-card">
+                    <h3>{{ alert.type }}</h3>
+                    <p>{{ alert.location }}</p>
+                    <span>{{ alert.date }} | {{ alert.time }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No disasters reported yet</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

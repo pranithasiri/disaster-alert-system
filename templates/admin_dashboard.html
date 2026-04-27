@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body class="admin-bg">
+
+<div class="admin-container">
+    <div class="top-bar">
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- TITLE -->
+    <h1 class="title">Admin Dashboard</h1>
+
+    <!-- FORM CARD -->
+    <div class="glass-card">
+
+        <h2>Report Disaster</h2>
+
+        <form method="POST" class="form-row">
+
+            <input name="type" placeholder="Disaster Type" required>
+            <select name="location" required>
+    <option value="">Select Location</option>
+    {% for loc in locations %}
+        <option value="{{ loc }}">{{ loc }}</option>
+    {% endfor %}
+</select>
+
+            <input type="date" name="date" required>
+            <input type="time" name="time" required>
+
+            <select name="intensity" required>
+                <option value="">Intensity</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button type="submit">Report</button>
+
+        </form>
+    </div>
+
+    <!-- DISASTER LIST -->
+    <div class="glass-card">
+
+        <h2>All Disasters</h2>
+
+        {% for d in disasters %}
+        <div class="disaster-card {{ d.intensity|lower }}">
+
+            <div class="top">
+                <h3>{{ d.type }}</h3>
+                <span class="intensity">{{ d.intensity }}</span>
+            </div>
+
+            <p><b>Location:</b> {{ d.location }}</p>
+            <p><b>Date:</b> {{ d.date }} | {{ d.time }}</p>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
