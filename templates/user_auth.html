@@ -14,7 +14,7 @@
 
     <!-- LOGIN -->
     <form id="loginForm" method="POST" action="/user_login">
-        <input type="text" name="phone" placeholder="Phone / Email" required>
+        <input type="text" name="emailID" placeholder="emailID / emailID" required>
         <input type="password" name="password" placeholder="Password" required>
 
         <button type="submit">Log in</button>
@@ -22,7 +22,7 @@
 
     <!-- REGISTER -->
     <form id="registerForm" method="POST" action="/register" style="display:none;">
-        <input type="text" name="phone" placeholder="Phone / Email" required>
+        <input type="text" name="emailID" placeholder="emailID / emailID" required>
         <select name="location" required>
     <option value="">Select Location</option>
     {% for loc in locations %}
